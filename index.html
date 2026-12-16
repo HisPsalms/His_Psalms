@@ -2,307 +2,447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>His Psalms</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>His Psalms</title>
 
-  <style>
-    /* Reset */
-    * { margin:0; padding:0; box-sizing:border-box; }
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    body {
-      font-family: 'Arial', sans-serif;
-      background: #0a0a0a;
-      color: #f5f5f5;
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background 0.5s, color 0.5s;
-    }
+<style>
 
-    header {
-      padding: 2rem;
-      text-align: center;
-      border-bottom: 2px solid rgba(137,207,240,0.4);
-      transition: background 0.5s, border-color 0.5s;
-    }
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .header-graffiti {
-      max-width: 250px;
-      width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    /* Hide images by default */
-    .light-only { display: none; }
-    .dark-only { display: none; }
-    body.light .light-only { display: block; }
-    body.light .dark-only { display: none; }
-    body.dark .dark-only { display: block; }
-    body.dark .light-only { display: none; }
+body {
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #f5f5f5;
+  line-height: 1.6;
+  overflow-x: hidden;
+  isolation: isolate;
+  transition: background .5s, color .5s;
+}
 
-    header p { margin-top: 0.5rem; font-size:1.2rem; color:#aaa; }
+/* =================================
+   FIXED DOODLE BACKGROUND
+================================= */
 
-    section {
-      padding:3rem 1.5rem;
-      max-width:1000px;
-      margin:auto;
-      transition: color 0.5s;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 340px 340px;
+  opacity: .13;
+}
 
-    section h2 {
-      font-size:2rem;
-      margin-bottom:1rem;
-      color:#89cff0;
-      border-left:4px solid #c0c0c0;
-      padding-left:0.5rem;
-      transition: color 0.5s, border-color 0.5s;
-    }
+/* DARK DOODLES */
+body.dark::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cg fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35 35v35m0-35 22-5v34M110 32v24m0-24 17-4v23'/%3E%3Cellipse cx='30' cy='72' rx='7' ry='4' transform='rotate(-20 30 72)'/%3E%3Cellipse cx='52' cy='66' rx='7' ry='4' transform='rotate(-20 52 66)'/%3E%3Cpath d='M198 25h15v25h23v15h-23v43h-15V65h-23V50h23z'/%3E%3Cpath d='M49 137c-7-9-17-13-25-9 0 9 8 17 19 18M58 137c7-9 17-13 25-9 0 9-8 17-19 18'/%3E%3Cellipse cx='53' cy='151' rx='8' ry='17' transform='rotate(35 53 151)'/%3E%3Cpath d='M45 143l13 9m-17 1 14 9m-8-20 12 8m-9-22-4-8m17 8 5-8m-13 48 5 9'/%3E%3Cpath d='M122 151c-8-9-18-5-21 3-3 7 1 14 7 17-2 9 3 18 12 18 9 0 15-9 12-17 8-4 11-14 5-21-4-5-10-5-15 0z'/%3E%3Cpath d='M129 149l29-32 5 5-29 32'/%3E%3Ccircle cx='119' cy='168' r='5'/%3E%3Ccircle cx='241' cy='160' r='17'/%3E%3Ccircle cx='241' cy='160' r='12'/%3E%3Ccircle cx='214' cy='137' r='10'/%3E%3Ccircle cx='270' cy='135' r='10'/%3E%3Cpath d='M214 147v27m-8-27 8-5 8 5m48-27v27m-8-27 8-5 8 5m-54 38v20m25-20v20m-45-1h65'/%3E%3Cpath d='M85 231c-15-5-18 13-6 17 13 5 23-11 17-22-7-13-20-7-18 5 2 13 20 15 20 1m-8-27c-8 22-12 43-13 62m-3 0h25'/%3E%3Cpath d='M145 229c8 7 8 18 0 25m9-33c13 11 13 29 0 40m10-47c18 16 18 38 0 54'/%3E%3Cpath d='M257 224v27m0-27 17-4v25'/%3E%3Cpath d='M35 280c8-7 16-7 24 0m-24 7c8-7 16-7 24 0M175 300c8-7 16-7 24 0'/%3E%3Cpath d='M305 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/g%3E%3C/svg%3E");
+}
 
-    section p { margin-bottom:1.5rem; }
+/* LIGHT DOODLES */
+body.light::before {
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cg fill='none' stroke='%2389CFF0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35 35v35m0-35 22-5v34M110 32v24m0-24 17-4v23'/%3E%3Cellipse cx='30' cy='72' rx='7' ry='4' transform='rotate(-20 30 72)'/%3E%3Cellipse cx='52' cy='66' rx='7' ry='4' transform='rotate(-20 52 66)'/%3E%3Cpath d='M198 25h15v25h23v15h-23v43h-15V65h-23V50h23z'/%3E%3Cpath d='M49 137c-7-9-17-13-25-9 0 9 8 17 19 18M58 137c7-9 17-13 25-9 0 9-8 17-19 18'/%3E%3Cellipse cx='53' cy='151' rx='8' ry='17' transform='rotate(35 53 151)'/%3E%3Cpath d='M45 143l13 9m-17 1 14 9m-8-20 12 8m-9-22-4-8m17 8 5-8m-13 48 5 9'/%3E%3Cpath d='M122 151c-8-9-18-5-21 3-3 7 1 14 7 17-2 9 3 18 12 18 9 0 15-9 12-17 8-4 11-14 5-21-4-5-10-5-15 0z'/%3E%3Cpath d='M129 149l29-32 5 5-29 32'/%3E%3Ccircle cx='241' cy='160' r='17'/%3E%3Ccircle cx='241' cy='160' r='12'/%3E%3Ccircle cx='214' cy='137' r='10'/%3E%3Ccircle cx='270' cy='135' r='10'/%3E%3Cpath d='M214 147v27m-8-27 8-5 8 5m48-27v27m-8-27 8-5 8 5m-54 38v20m25-20v20m-45-1h65'/%3E%3Cpath d='M85 231c-15-5-18 13-6 17 13 5 23-11 17-22-7-13-20-7-18 5 2 13 20 15 20 1m-8-27c-8 22-12 43-13 62m-3 0h25'/%3E%3Cpath d='M145 229c8 7 8 18 0 25m9-33c13 11 13 29 0 40m10-47c18 16 18 38 0 54'/%3E%3Cpath d='M257 224v27m0-27 17-4v25'/%3E%3Cpath d='M35 280c8-7 16-7 24 0m-24 7c8-7 16-7 24 0M175 300c8-7 16-7 24 0'/%3E%3Cpath d='M305 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/g%3E%3C/svg%3E");
+}
 
-    footer {
-      text-align:center;
-      padding:1.5rem;
-      background:#111;
-      border-top:1px solid rgba(192,192,192,0.3);
-      font-size:0.9rem;
-      color:#888;
-      transition: background 0.5s, color 0.5s, border-color 0.5s;
-    }
+/* =================================
+   HEADER
+================================= */
 
-    /* Fade-in animations */
-    .fade-in {
-      opacity:0;
-      transform:translateY(20px);
-      animation:fadeIn 1.5s forwards;
-    }
+header {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 2px solid rgba(137,207,240,.4);
+  transition: background .5s, border-color .5s;
+}
 
-    @keyframes fadeIn {
-      to { opacity:1; transform:translateY(0); }
-    }
+.header-graffiti {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
 
-    /* Video Section */
-    .video-section {
-      text-align:center;
-      padding:3rem 1.5rem;
-    }
+.light-only,
+.dark-only {
+  display: none;
+}
 
-    .video-section p {
-      margin-bottom:1rem;
-      color:#89cff0;
-      font-style:italic;
-      transition: color 0.5s;
-    }
+body.light .light-only { display: block; }
+body.dark .dark-only { display: block; }
 
-    .video-section video {
-      max-width:600px;
-      width:100%;
-      border-radius:12px;
-      background:#000;
-      box-shadow:0 0 20px rgba(137,207,240,0.4);
-      transition: background 0.5s, box-shadow 0.5s;
-    }
+header p {
+  margin-top: .5rem;
+  font-size: 1.2rem;
+}
 
-    /* Socials */
-    .socials {
-      display:flex;
-      justify-content:center;
-      gap:2rem;
-      margin-top:2rem;
-    }
+/* =================================
+   SECTIONS
+================================= */
 
-    .socials a {
-      font-size:2rem;
-      animation: float 3s ease-in-out infinite;
-      transition: transform 0.3s ease, text-shadow 0.3s ease, background 0.5s;
-    }
+section {
+  padding: 3rem 1.5rem;
+  max-width: 1000px;
+  margin: auto;
+}
 
-    .socials a:hover { transform:translateY(-5px); }
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #89cff0;
+  border-left: 4px solid #c0c0c0;
+  padding-left: .5rem;
+}
 
-    @keyframes float {
-      0%,100% { transform:translateY(0); }
-      50% { transform:translateY(-10px); }
-    }
+section p {
+  margin-bottom: 1.5rem;
+}
 
-    /* Toggle Button */
-    #mode-toggle {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 9999;
-      width: 60px;
-      height: 60px;
-      border:none;
-      border-radius:50%;
-      cursor:pointer;
-      font-size:1.5rem;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      box-shadow:0 4px 15px rgba(0,0,0,0.3);
-      transition: background 0.5s, color 0.5s;
-    }
+/* =================================
+   VIDEO
+================================= */
 
-    /* Dark mode */
-    body.dark {
-      background: #000000;
-      color: #f5f5f5;
-    }
+.video-section {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
 
-    body.dark header {
-      background: linear-gradient(to right, #111, #0a0a0a);
-      border-bottom:2px solid rgba(137,207,240,0.4);
-    }
+.video-section p {
+  margin-bottom: 1rem;
+  color: #89cff0;
+  font-style: italic;
+}
 
-    body.dark section h2 {
-      color:#89cff0;
-      border-left-color:#c0c0c0;
-    }
+.video-section video {
+  max-width: 600px;
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 0 20px rgba(137,207,240,.4);
+}
 
-    body.dark .video-section p { color:#89cff0; }
+/* =================================
+   SOCIALS
+================================= */
 
-    body.dark .video-section video {
-      background:#000;
-      box-shadow:0 0 20px rgba(137,207,240,0.4);
-    }
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
 
-    body.dark .socials a {
-      background: linear-gradient(135deg,#89cff0,#c0c0c0);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      text-shadow:0 0 15px rgba(137,207,240,0.6);
-    }
+.socials a {
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+  transition: transform .3s, text-shadow .3s;
+}
 
-    body.dark footer {
-      background:#111;
-      color:#888;
-      border-top-color:rgba(192,192,192,0.3);
-    }
+.socials a:hover {
+  transform: translateY(-5px);
+}
 
-    /* Dark mode toggle: Grey */
-    body.dark #mode-toggle {
-      background:#808080;
-      color:#0a0a0a;
-    }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
 
-    /* Light mode */
-    body.light {
-      background:#FFFFFF;
-      color:#333333;
-    }
+/* =================================
+   FOOTER
+================================= */
 
-    body.light header {
-      background:#FFFFFF;
-      border-bottom:2px solid silver;
-    }
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: .9rem;
+  transition: background .5s, color .5s;
+}
 
-    body.light section h2 {
-      color:#89cff0;
-      border-left-color:#c0c0c0;
-    }
+/* =================================
+   THEME TOGGLE
+================================= */
 
-    body.light .video-section p { color:#89cff0; }
+#mode-toggle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,.3);
+  transition: background .5s, color .5s;
+}
 
-    body.light .video-section video {
-      background:#FFFFFF;
-      box-shadow:0 0 20px rgba(192,192,192,0.5);
-    }
+/* =================================
+   DARK MODE
+================================= */
 
-    body.light .socials a {
-      background: linear-gradient(135deg, silver, #555);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      text-shadow:0 0 4px #aaa;
-    }
+body.dark {
+  background: #000000;
+  color: #f5f5f5;
+}
 
-    body.light footer {
-      background:#FFFFFF;
-      color:#333333;
-      border-top-color:silver;
-    }
+body.dark header {
+  background: #000000;
+  border-bottom: 2px solid rgba(137,207,240,.4);
+}
 
-    /* Light mode toggle: Sky blue */
-    body.light #mode-toggle {
-      background:#89cff0;
-      color:#333333;
-    }
-  </style>
+body.dark header p {
+  color: #f5f5f5;
+}
+
+body.dark section h2 {
+  color: #89cff0;
+  border-left-color: #c0c0c0;
+}
+
+body.dark .video-section p {
+  color: #89cff0;
+}
+
+body.dark .socials a {
+  background: linear-gradient(135deg,#89cff0,#c0c0c0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px rgba(137,207,240,.6);
+}
+
+body.dark footer {
+  background: #000000;
+  color: #888;
+  border-top: 1px solid rgba(192,192,192,.3);
+}
+
+body.dark #mode-toggle {
+  background: #808080;
+  color: #000;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+body.light {
+  background: #FFFFFF;
+  color: #333333;
+}
+
+body.light header {
+  background: #EAF6FC;
+  border-bottom: 2px solid #89cff0;
+}
+
+body.light header p {
+  color: #000000;
+}
+
+body.light section h2 {
+  color: #89cff0;
+  border-left-color: #c0c0c0;
+}
+
+body.light .video-section p {
+  color: #89cff0;
+}
+
+body.light .video-section video {
+  background: #FFFFFF;
+  box-shadow: 0 0 20px rgba(192,192,192,.5);
+}
+
+body.light .socials a {
+  background: linear-gradient(135deg,#89cff0,#555);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 4px #aaa;
+}
+
+body.light footer {
+  background: #FFFFFF;
+  color: #333333;
+  border-top: 1px solid silver;
+}
+
+body.light #mode-toggle {
+  background: #89cff0;
+  color: #333;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:600px) {
+
+  body::before {
+    background-size: 280px 280px;
+  }
+
+  header {
+    padding: 1.5rem 1rem;
+  }
+
+  .socials {
+    gap: 1.5rem;
+  }
+
+  #mode-toggle {
+    width: 52px;
+    height: 52px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- Toggle Button -->
-  <button id="mode-toggle"><i class="fas fa-moon"></i></button>
+<!-- THEME BUTTON -->
+<button id="mode-toggle" aria-label="Toggle theme">
+  <i class="fas fa-moon"></i>
+</button>
 
-  <!-- Header -->
-  <header class="fade-in">
-    <img src="graffiti-header-light.png" alt="His Psalms Light" class="header-graffiti light-only">
-    <img src="graffiti-header-dark.png" alt="His Psalms Dark" class="header-graffiti dark-only">
-    <p>Kila mwenye pumzi na amsifu Bwana</p>
-  </header>
+<!-- HEADER -->
+<header class="fade-in">
 
-  <section class="fade-in">
-    <h2>About</h2>
-    <p>
-      On this account the Home of Sebene, I post songs that are meant to praise and worship God.
-      I started this account after listening to the song Essence of Worship on the theme ‘Shangilia’
-      where the singer mentions Psalm 150, saying ‘Let everything that has breath praise the Lord.’
-      I came up with the name HisPsalms because the Book of Psalms is full of songs written by King David to God.
-    </p>
-  </section>
+  <img src="graffiti-header-light.png"
+       alt="His Psalms Light"
+       class="header-graffiti light-only">
 
-  <section class="video-section fade-in">
-    <p>Reason for His Psalms Account</p>
-    <video controls playsinline loading="lazy" poster="thumbnail.jpg">
-      <source src="HIS.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-  </section>
+  <img src="graffiti-header-dark.png"
+       alt="His Psalms Dark"
+       class="header-graffiti dark-only">
 
-  <section class="fade-in">
-    <h2>Join the Movement</h2>
-    <p>
-      Follow my journey on every social platform as we entertain you in Songs that Praise God.In the Process I'll also some products like Merchandises.
-      Pia Tutawakumbusha Kwa Yesu kuna Raha kwenza ikifika sector ya Sebene hapo sanasana.
-      Pia Nitamake sure kuwapostia zile sebene latest kama vile tu David alisifu God With new songs.In the Process I'll also some products like Merchandises.
-      PIA WEWE BINA NA YESU.
-    </p>
+  <p>Kila mwenye pumzi na amsifu Bwana</p>
 
-    <div class="socials">
-      <a href="https://www.instagram.com/his_psalms?igsh=N21ldjN6eXkyMGdl" target="_blank"><i class="fab fa-instagram"></i></a>
-      <a href="https://youtube.com/@his_psalms?si=ndEbQ1189A4LbGDm" target="_blank"><i class="fab fa-youtube"></i></a>
-      <a href="https://www.tiktok.com/@hispsalms?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
-      <a href="https://music.youtube.com/playlist?list=PLBB-irvdiK78_V6v9nH_LXY4Uai-h7rvK&si=C9vUhBG4Sg-YK2Xf" target="_blank"><i class="fas fa-music"></i></a>
-    </div>
-  </section>
+</header>
 
-  <footer>
-    © 2026 His Psalms. All rights reserved.
-  </footer>
+<!-- ABOUT -->
+<section class="fade-in">
 
-  <script>
-    const toggle = document.getElementById('mode-toggle');
-    const icon = toggle.querySelector('i');
-    let currentMode = localStorage.getItem('mode') || 'dark';
+  <h2>About</h2>
 
-    document.body.classList.add(currentMode);
-    icon.className = currentMode === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+  <p>
+    On this account the Home of Sebene, I post songs that are meant to praise and worship God.
+    I started this account after listening to the song Essence of Worship on the theme ‘Shangilia’
+    where the singer mentions Psalm 150, saying ‘Let everything that has breath praise the Lord.’
+    I came up with the name HisPsalms because the Book of Psalms is full of songs written by King David to God.
+  </p>
 
-    toggle.addEventListener('click', () => {
-      if(document.body.classList.contains('dark')){
-        document.body.classList.replace('dark','light');
-        localStorage.setItem('mode','light');
-        icon.className = 'fas fa-sun';
-      } else {
-        document.body.classList.replace('light','dark');
-        localStorage.setItem('mode','dark');
-        icon.className = 'fas fa-moon';
-      }
-    });
-  </script>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section fade-in">
+
+  <p>Reason for His Psalms Account</p>
+
+  <video controls playsinline loading="lazy" poster="thumbnail.jpg">
+    <source src="HIS.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+</section>
+
+<!-- JOIN THE MOVEMENT -->
+<section class="fade-in">
+
+  <h2>Join the Movement</h2>
+
+  <p>
+    Follow my journey on every social platform as we entertain you in Songs that Praise God.In the Process I'll also some products like Merchandises.
+    Pia Tutawakumbusha Kwa Yesu kuna Raha kwenza ikifika sector ya Sebene hapo sanasana.
+    Pia Nitamake sure kuwapostia zile sebene latest kama vile tu David alisifu God With new songs.In the Process I'll also some products like Merchandises.
+    PIA WEWE BINA NA YESU.
+  </p>
+
+  <div class="socials">
+
+    <a href="https://www.instagram.com/his_psalms?igsh=N21ldjN6eXkyMGdl" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="https://youtube.com/@his_psalms?si=ndEbQ1189A4LbGDm" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-youtube"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/@his_psalms?_t=ZM-8z7PTDg1Tr3&_r=1" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="https://music.youtube.com/playlist?list=PLBB-irvdiK78_V6v9nH_LXY4Uai-h7rvK&si=C9vUhBG4Sg-YK2Xf" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-music"></i>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 His Psalms. All rights reserved.
+</footer>
+
+<!-- THEME SCRIPT -->
+<script>
+
+const toggle = document.getElementById('mode-toggle');
+const icon = toggle.querySelector('i');
+
+let currentMode = localStorage.getItem('mode') || 'dark';
+
+document.body.classList.add(currentMode);
+
+icon.className = currentMode === 'dark'
+  ? 'fas fa-moon'
+  : 'fas fa-sun';
+
+toggle.addEventListener('click', () => {
+
+  if (document.body.classList.contains('dark')) {
+
+    document.body.classList.replace('dark','light');
+
+    localStorage.setItem('mode','light');
+
+    icon.className = 'fas fa-sun';
+
+  } else {
+
+    document.body.classList.replace('light','dark');
+
+    localStorage.setItem('mode','dark');
+
+    icon.className = 'fas fa-moon';
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
